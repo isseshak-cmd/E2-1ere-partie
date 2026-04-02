@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epreuve E2 — Phase 1 — Accueil & Decouverte des besoins — LP Francois de Mahy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f5f0;
+  --surface: #ffffff;
+  --surface2: #f0ece4;
+  --surface3: #e8e2d6;
+  --border: #ddd5c5;
+  --border2: #c8bfaa;
+  --text: #1a1510;
+  --text2: #6a5f4a;
+  --text3: #9a8f7a;
+  --accent: #b84500;
+  --accent-dim: rgba(184,69,0,0.1);
+  --blue: #0050c0;
+  --blue-dim: rgba(0,80,192,0.1);
+  --green: #006a38;
+  --green-dim: rgba(0,106,56,0.1);
+  --red: #c00020;
+  --red-dim: rgba(192,0,32,0.1);
+  --gold: #c08800;
+  --gold-dim: rgba(192,136,0,0.1);
+  --jury: #1a1510;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* HEADER */
+.header{background:var(--jury);color:#f8f5f0;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;}
+.header-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;}
+.header-logo span{color:#d4824a;}
+.header-right{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.header-badge{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;background:rgba(255,255,255,0.12);padding:4px 12px;border-radius:999px;}
+
+/* MODE BAR */
+.mode-bar{background:var(--surface);border-bottom:2px solid var(--border);padding:0.7rem 2rem;display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:100;}
+.mode-btn{padding:0.45rem 1.1rem;border-radius:999px;border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;background:var(--surface);color:var(--text2);transition:all 0.15s;}
+.mode-btn:hover{border-color:var(--accent);color:var(--accent);}
+.mode-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.mode-label{font-size:0.78rem;font-weight:700;color:var(--text3);margin-right:0.3rem;}
+
+/* MAIN */
+.main{padding:2rem;max-width:1080px;margin:0 auto;}
+.view{display:none;}
+.view.active{display:block;animation:fadeUp 0.2s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:2rem;}
+.page-title{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:0.4rem;}
+.page-title span{color:var(--accent);}
+.page-desc{color:var(--text2);font-size:0.9rem;line-height:1.7;max-width:680px;}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:1.2rem;box-shadow:0 1px 8px rgba(26,21,16,0.06);}
+.card-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:800;margin-bottom:0.9rem;display:flex;align-items:center;gap:0.5rem;}
+.card-accent{border-left:4px solid var(--accent);}
+.card-blue{border-left:4px solid var(--blue);}
+.card-green{border-left:4px solid var(--green);}
+.card-red{border-left:4px solid var(--red);}
+.card-gold{border-left:4px solid var(--gold);}
+.card-jury{border-left:4px solid var(--jury);background:var(--surface2);}
+
+/* STUDENT SELECTOR */
+.students-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.5rem;}
+.student-card{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:1rem 1.1rem;cursor:pointer;transition:all 0.15s;position:relative;}
+.student-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 16px rgba(184,69,0,0.12);}
+.student-card.selected{border-color:var(--accent);background:var(--accent-dim);}
+.student-card .sc-name{font-family:'Syne',sans-serif;font-weight:800;font-size:0.95rem;margin-bottom:0.2rem;}
+.student-card .sc-role{font-size:0.78rem;color:var(--text2);}
+.student-card .sc-tag{display:inline-block;margin-top:0.5rem;padding:2px 8px;border-radius:999px;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+
+/* SCENARIO CARD */
+.scenario-envelope{background:var(--jury);color:#f8f5f0;border-radius:14px;overflow:hidden;margin-bottom:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,0.2);}
+.scenario-top{padding:1.3rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-bottom:1px solid rgba(255,255,255,0.1);}
+.scenario-top h2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;}
+.scenario-top p{font-size:0.8rem;opacity:0.55;margin-top:0.2rem;}
+.secret-badge{background:rgba(212,130,74,0.25);border:1px solid rgba(212,130,74,0.5);color:#d4824a;font-size:0.7rem;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:0.08em;}
+.scenario-body{padding:1.4rem 1.5rem;}
+
+/* CLIENT PROFILE */
+.client-profile-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.2rem;margin-bottom:1.2rem;}
+.client-name-big{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.2rem;}
+.client-job-big{font-size:0.85rem;opacity:0.6;margin-bottom:0.8rem;}
+.client-desc{font-size:0.86rem;line-height:1.75;opacity:0.8;}
+.client-desc strong{opacity:1;color:#f8f5f0;}
+
+/* SONCASE REVEAL */
+.soncase-reveal{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;}
+.son-chip{padding:4px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+.son-chip-S{background:rgba(200,0,32,0.3);color:#f0a0a0;border:1px solid rgba(200,0,32,0.4);}
+.son-chip-O{background:rgba(200,160,0,0.3);color:#f0d080;border:1px solid rgba(200,160,0,0.4);}
+.son-chip-N{background:rgba(0,100,200,0.3);color:#a0c0f0;border:1px solid rgba(0,100,200,0.4);}
+.son-chip-C{background:rgba(0,140,70,0.3);color:#90d8a8;border:1px solid rgba(0,140,70,0.4);}
+.son-chip-A{background:rgba(120,0,200,0.3);color:#c0a0f0;border:1px solid rgba(120,0,200,0.4);}
+.son-chip-Sy{background:rgba(180,100,0,0.3);color:#e0b880;border:1px solid rgba(180,100,0,0.4);}
+.son-chip-E{background:rgba(0,140,70,0.3);color:#90d8a8;border:1px solid rgba(0,140,70,0.4);}
+
+/* REPLIQUES */
+.replique-item{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:9px;padding:0.8rem 1rem;margin-bottom:0.5rem;font-size:0.85rem;line-height:1.65;opacity:0.85;}
+.replique-stage{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#d4824a;margin-bottom:0.3rem;}
+.replique-signal{font-size:0.72rem;font-weight:600;color:#90d8a8;margin-top:0.3rem;font-style:italic;}
+
+/* CONSIGNES BOX */
+.consignes-box{background:rgba(212,130,74,0.15);border:1px solid rgba(212,130,74,0.3);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem;}
+.consignes-box h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:#d4824a;margin-bottom:0.5rem;}
+.consignes-box ul{padding-left:1rem;}
+.consignes-box ul li{font-size:0.83rem;line-height:1.8;opacity:0.85;}
+
+/* GRILLE */
+.grille-header-block{background:var(--jury);color:#f8f5f0;border-radius:14px;padding:1.4rem 1.8rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.grille-header-block h2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;}
+.grille-header-block p{font-size:0.82rem;opacity:0.55;margin-top:0.3rem;max-width:500px;}
+.score-big{font-family:'Syne',sans-serif;font-weight:800;font-size:2.5rem;color:#d4824a;text-align:right;}
+.score-max{font-size:0.75rem;opacity:0.5;text-align:right;}
+
+/* META FIELDS */
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.4rem;}
+.meta-field label{font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);display:block;margin-bottom:0.3rem;}
+.meta-field input,.meta-field select{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:0.5rem 0.8rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text);transition:border-color 0.15s;}
+.meta-field input:focus,.meta-field select:focus{outline:none;border-color:var(--accent);}
+
+/* CRITERES */
+.critere-section{margin-bottom:1.5rem;}
+.critere-section-header{font-family:'Syne',sans-serif;font-weight:800;font-size:0.88rem;text-transform:uppercase;letter-spacing:0.05em;padding:0.7rem 1.1rem;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:space-between;color:#fff;}
+.section-score-mini{font-size:0.78rem;font-weight:600;opacity:0.7;}
+.critere-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:0 0 10px 10px;overflow:hidden;}
+.critere-table th{background:var(--surface2);padding:0.55rem 0.9rem;text-align:left;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);border-bottom:1px solid var(--border);}
+.critere-table td{padding:0.65rem 0.9rem;border-bottom:1px solid var(--border);vertical-align:middle;font-size:0.84rem;}
+.critere-table tr:last-child td{border-bottom:none;}
+.critere-table tr:hover td{background:var(--surface2);}
+.critere-desc{line-height:1.5;color:var(--text);}
+.critere-desc small{display:block;font-size:0.75rem;color:var(--text3);margin-top:0.15rem;font-style:italic;}
+
+/* RADIO SCORING */
+.score-radios{display:flex;gap:0.35rem;justify-content:center;}
+.score-radio{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface2);font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s;user-select:none;color:var(--text2);}
+.score-radio:hover{border-color:var(--accent);color:var(--accent);}
+.score-radio.s0{background:var(--red-dim);border-color:var(--red);color:var(--red);}
+.score-radio.s1{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);}
+.score-radio.s2{background:var(--blue-dim);border-color:var(--blue);color:var(--blue);}
+.score-radio.s3{background:var(--green-dim);border-color:var(--green);color:var(--green);}
+
+.obs-ta{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:7px;padding:0.35rem 0.6rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--text);resize:none;min-height:32px;transition:border-color 0.15s;}
+.obs-ta:focus{outline:none;border-color:var(--accent);}
+
+/* SCORE BAR */
+.score-bar-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.score-display{font-family:'Syne',sans-serif;font-weight:800;font-size:2.8rem;color:var(--accent);}
+.score-prog-block{flex:1;min-width:200px;}
+.score-prog{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:0.4rem;}
+.score-fill{height:100%;border-radius:999px;transition:width 0.4s ease;}
+
+/* AVIS */
+.avis-block{background:var(--surface2);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.8rem;}
+.avis-block label{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);display:block;margin-bottom:0.4rem;}
+.avis-ta{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.8rem;font-family:'DM Sans',sans-serif;font-size:0.86rem;color:var(--text);resize:vertical;min-height:70px;}
+.avis-ta:focus{outline:none;border-color:var(--accent);}
+
+/* LEGEND */
+.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0.9rem 1.1rem;}
+.legend-item{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;}
+.leg-dot{width:14px;height:14px;border-radius:4px;flex-shrink:0;}
+
+/* BUTTONS */
+.btns-row{display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1.2rem;}
+.btn-primary{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:0.65rem 1.5rem;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;transition:opacity 0.15s;}
+.btn-primary:hover{opacity:0.85;}
+.btn-blue{background:var(--blue);color:#fff;border:none;border-radius:9px;padding:0.65rem 1.4rem;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;transition:opacity 0.15s;}
+.btn-blue:hover{opacity:0.85;}
+.btn-sec{background:var(--surface);color:var(--text2);border:1.5px solid var(--border);border-radius:9px;padding:0.65rem 1.2rem;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all 0.15s;}
+.btn-sec:hover{border-color:var(--accent);color:var(--accent);}
+
+/* TIMER */
+.timer-block{background:var(--jury);color:#f8f5f0;border-radius:12px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.timer-display{font-family:'Syne',sans-serif;font-weight:800;font-size:3rem;color:#d4824a;letter-spacing:-0.02em;min-width:120px;}
+.timer-controls{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.timer-btn{padding:0.5rem 1rem;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#f8f5f0;font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;transition:all 0.15s;}
+.timer-btn:hover{background:rgba(255,255,255,0.2);}
+.timer-btn.danger{background:rgba(200,0,32,0.3);border-color:rgba(200,0,32,0.5);color:#f0a0a0;}
+.timer-prog-bar{height:6px;background:rgba(255,255,255,0.1);border-radius:999px;overflow:hidden;margin-top:0.6rem;width:100%;}
+.timer-prog-fill{height:100%;background:var(--accent);border-radius:999px;transition:width 1s linear;}
+
+/* INSTRUCTION ELEVE — format imprimable */
+.instruction-eleve{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:0;overflow:hidden;margin-bottom:1.5rem;}
+.instruction-header{background:var(--accent);color:#fff;padding:1rem 1.5rem;}
+.instruction-header h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;}
+.instruction-header p{font-size:0.8rem;opacity:0.75;margin-top:0.2rem;}
+.instruction-body{padding:1.3rem 1.5rem;}
+.instr-block{margin-bottom:1.1rem;}
+.instr-block h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:0.5rem;}
+.instr-block p,.instr-block li{font-size:0.86rem;line-height:1.75;color:var(--text2);}
+.instr-block ul{padding-left:1.2rem;}
+.instr-block strong{color:var(--text);}
+.instr-scenario-box{background:var(--accent-dim);border:1.5px solid rgba(184,69,0,0.2);border-radius:9px;padding:1rem 1.1rem;margin-top:0.6rem;}
+
+/* PRINT */
+@media print{
+  .mode-bar,.header,.btns-row,.view:not(.active){display:none !important;}
+  .main{padding:0.5rem;}
+  body{background:white;}
+  .scenario-envelope{box-shadow:none;}
+}
+
+@media(max-width:640px){
+  .main{padding:1rem;}
+  .score-bar-block{flex-direction:column;align-items:flex-start;}
+}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:999px;}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-logo">E2 <span>Phase 1</span> — Epreuve blanche</div>
+  <div class="header-right">
+    <span class="header-badge">Accueil & Decouverte des besoins</span>
+    <span class="header-badge">LP Francois de Mahy — CSVCPTH</span>
+  </div>
+</header>
+
+<div class="mode-bar">
+  <span class="mode-label">Affichage :</span>
+  <button class="mode-btn active" onclick="switchView('scenarios')">🎭 Scenarios clients</button>
+  <button class="mode-btn" onclick="switchView('eleve')">📄 Fiche eleve</button>
+  <button class="mode-btn" onclick="switchView('jury')">📊 Grille jury</button>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════════════════════════════
+     VUE 1 — SCENARIOS CLIENTS
+═══════════════════════════════════════ -->
+<div class="view active" id="view-scenarios">
+  <div class="page-header">
+    <div class="page-title">Scenarios <span>clients</span> — Tirage au sort</div>
+    <p class="page-desc">Chaque scenario est attribue a un eleve par tirage au sort. Le client simulateur (enseignant ou eleve designe) lit uniquement sa fiche client. L'eleve vendeur NE voit PAS cette fiche.</p>
+  </div>
+
+  <!-- TIMER -->
+  <div class="timer-block">
+    <div>
+      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;opacity:0.5;margin-bottom:0.3rem">Minuteur preparation</div>
+      <div class="timer-display" id="timerDisplay">30:00</div>
+      <div class="timer-prog-bar"><div class="timer-prog-fill" id="timerFill" style="width:100%"></div></div>
+    </div>
+    <div>
+      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;opacity:0.5;margin-bottom:0.5rem">Phase</div>
+      <div class="timer-controls">
+        <button class="timer-btn" onclick="setTimer(30,'prep')">⏱ 30 min Prep</button>
+        <button class="timer-btn" onclick="setTimer(20,'oral')">🎤 20 min Oral</button>
+        <button class="timer-btn" onclick="toggleTimer()">▶ Start / Pause</button>
+        <button class="timer-btn danger" onclick="resetTimer()">↺ Reset</button>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;opacity:0.5;margin-bottom:0.3rem">Phase en cours</div>
+      <div id="timerPhase" style="font-size:0.95rem;font-weight:600;color:#d4824a">En attente</div>
+    </div>
+  </div>
+
+  <!-- SELECTOR -->
+  <div class="students-grid" id="studentsGrid"></div>
+  <div id="scenarioDisplay" style="display:none"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VUE 2 — FICHE ELEVE
+═══════════════════════════════════════ -->
+<div class="view" id="view-eleve">
+  <div class="page-header">
+    <div class="page-title">Fiche <span>eleve</span> — A imprimer & distribuer</div>
+    <p class="page-desc">Cette fiche est distribuee a chaque eleve au debut des 30 minutes de preparation. Elle ne contient aucune information sur le client — l'eleve doit decouvrir les besoins par le questionnement.</p>
+  </div>
+
+  <div style="margin-bottom:1rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+    <select id="ficheEleveSelect" onchange="updateFicheEleve()" style="background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:0.5rem 0.8rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text);">
+      <option value="">-- Selectionner un eleve --</option>
+    </select>
+    <button class="btn-primary" onclick="window.print()">🖨 Imprimer cette fiche</button>
+  </div>
+
+  <div id="ficheEleveContent"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VUE 3 — GRILLE JURY
+═══════════════════════════════════════ -->
+<div class="view" id="view-jury">
+  <div class="page-header">
+    <div class="page-title">Grille <span>jury</span> — Notation en direct</div>
+    <p class="page-desc">Grille a remplir pendant ou juste apres le passage. Centree sur l'accueil, le questionnement et la reformulation. Chaque critere est note de 0 a 3.</p>
+  </div>
+
+  <div class="grille-header-block">
+    <div>
+      <h2>Epreuve blanche E2 — Phase 1</h2>
+      <p>Accueil, decouverte des besoins & reformulation<br>LP Francois de Mahy — CSVCPTH</p>
+    </div>
+    <div>
+      <div class="score-big" id="gScoreBig">0</div>
+      <div class="score-max">/ 42 points</div>
+    </div>
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-field"><label>Eleve evalue</label>
+      <select id="gEleve">
+        <option value="">-- Selectionner --</option>
+      </select>
+    </div>
+    <div class="meta-field"><label>Enseignant evaluateur</label><input type="text" id="gJury" placeholder="Nom du jury..."></div>
+    <div class="meta-field"><label>Date</label><input type="date" id="gDate"></div>
+    <div class="meta-field"><label>Scenario attribue</label><input type="text" id="gScenario" placeholder="Nom du client simule..."></div>
+    <div class="meta-field"><label>Duree observee</label><input type="text" id="gDuree" placeholder="Ex: 14 min 30"></div>
+    <div class="meta-field"><label>Enseigne / Univers</label><input type="text" id="gEnseigne" placeholder="Ex: KIT-M — Cuisine"></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="leg-dot" style="background:var(--red)"></div><strong>0</strong> — Non realise / absent</div>
+    <div class="legend-item"><div class="leg-dot" style="background:var(--gold)"></div><strong>1</strong> — Partiel ou insuffisant</div>
+    <div class="legend-item"><div class="leg-dot" style="background:var(--blue)"></div><strong>2</strong> — Satisfaisant avec imperfections</div>
+    <div class="legend-item"><div class="leg-dot" style="background:var(--green)"></div><strong>3</strong> — Maitrise — excellent</div>
+  </div>
+
+  <div id="grilleContainer"></div>
+
+  <div class="score-bar-block">
+    <div>
+      <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:0.2rem">Score total</div>
+      <div class="score-display" id="scoreTotal">0 <span style="font-size:1.2rem;color:var(--text3)">/ 42</span></div>
+    </div>
+    <div class="score-prog-block">
+      <div style="font-size:0.82rem;color:var(--text2)" id="scorePct">0%</div>
+      <div class="score-prog"><div class="score-fill" id="scoreFill" style="width:0%"></div></div>
+      <div style="font-size:0.78rem;color:var(--text3);margin-top:0.3rem" id="scoreMention">—</div>
+    </div>
+  </div>
+
+  <div class="avis-block">
+    <label>Points forts observes</label>
+    <textarea class="avis-ta" id="gPointsForts" placeholder="Ce que l'eleve a bien fait : accueil chaleureux, questions pertinentes, ecoute, reformulation precise..."></textarea>
+  </div>
+  <div class="avis-block">
+    <label>Points a ameliorer pour la prochaine epreuve</label>
+    <textarea class="avis-ta" id="gPointsAmelio" placeholder="Questions trop fermees, mobile SONCASE non identifie, reformulation incomplete, manque d'ecoute..."></textarea>
+  </div>
+  <div class="avis-block">
+    <label>Conseil prioritaire pour progresser</label>
+    <textarea class="avis-ta" id="gConseil" placeholder="Un seul conseil concret et actionnable..."></textarea>
+  </div>
+
+  <div class="btns-row">
+    <button class="btn-primary" onclick="window.print()">🖨 Imprimer la grille</button>
+    <button class="btn-blue" onclick="exportGrille()">💾 Exporter</button>
+    <button class="btn-sec" onclick="resetGrille()">↺ Reinitialiser</button>
+  </div>
+</div>
+
+</div><!-- fin .main -->
+
+<script>
+// ══════════════════════════
+//  DONNEES SCENARIOS
+// ══════════════════════════
+var students = [
+  {
+    id: 'maelle', name: 'Maelle Mellon', icon: '🛋️', color: '#9a2dc8',
+    enseigne: 'Ravate Deco — Saint-Pierre', univers: 'Decoration interieure',
+    client: {
+      nom: 'Mme Ah-Sane — Nathalie, 42 ans',
+      job: 'Aide-soignante — Particuliere',
+      desc: 'Nathalie vient d\'emmenager dans un T4 a Terre-Sainte. Elle veut redecorer son salon (25 m²) et sa chambre principale (14 m²). Elle a deux ados a la maison. Elle aime les couleurs chaudes, naturelles, elle a vu des inspirations sur Instagram. Son mari est un bon bricoleur. Elle a un budget global d\'environ 800 euros pour les deux pieces.',
+      soncase: ['C', 'O', 'A'],
+      soncase_labels: ['Confort', 'Orgueil', 'Argent'],
+      mobiles_detail: {
+        'Confort': 'Elle veut une maison agreable a vivre, chaleureuse. Elle est souvent fatiguee en rentrant du travail et veut retrouver un interieur qui la ressource.',
+        'Orgueil': 'Elle a montre des photos Instagram et veut quelque chose de beau, dont elle sera fiere quand ses amies viennent.',
+        'Argent': 'Budget contraint. 800 euros maximum pour les deux pieces. Tres attentive au rapport qualite-prix.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, je cherche de quoi relooker mon salon et ma chambre. Je viens d\'emmenager.' },
+        { stage: 'Sur Confort', son: 'C', signal: 'Signal CONFORT', text: 'Je rentre souvent fatiguee du travail, je veux que ce soit chaud et cosy chez moi, pas froid et triste comme maintenant.' },
+        { stage: 'Sur Orgueil', son: 'O', signal: 'Signal ORGUEIL', text: 'Mes amies viennent souvent le week-end, j\'aimerais que ce soit beau, que ca fasse "magazine" vous voyez ?' },
+        { stage: 'Sur budget', son: 'A', signal: 'Signal ARGENT', text: 'J\'ai environ 800 euros en tout pour les deux pieces. C\'est pas enorme mais je veux quand meme un beau resultat.' },
+        { stage: 'Sur le projet', son: '', signal: '', text: 'Mon mari peut peindre et poser du papier peint lui-meme, ca serait pour les deux pieces ensemble.' }
+      ],
+      objection: 'Ca fait beaucoup de choses a acheter... Je commence par quoi si je veux rester dans mon budget ?',
+      reformulation_attendue: 'Si je vous resumes bien : vous souhaitez redecorer votre salon de 25 m² et votre chambre de 14 m². Vous aimez les couleurs chaudes et naturelles, quelque chose de cosy qui vous detende en rentrant. Votre mari peut realiser la pose. Votre budget global est de 800 euros pour les deux pieces. C\'est bien ca ?'
+    }
+  },
+  {
+    id: 'vincent', name: 'Grimaud Vincent', icon: '🪵', color: '#0055c8',
+    enseigne: 'Mr Bricolage — ZAC Canabady', univers: 'Revetement de sol',
+    client: {
+      nom: 'M. Mussard — Jerome, 47 ans',
+      job: 'Technicien EDF — Proprietaire',
+      desc: 'Jerome a achete il y a 6 mois une maison en Ville. Il veut changer le carrelage de la piece de vie (32 m²) qui est vieux et abime. Il veut du carrelage imitation bois grand format, style moderne. C\'est un bon bricoleur, il a deja pose du carrelage. Sa femme insiste pour quelque chose de facile a entretenir. Budget : 1200 euros maximum.',
+      soncase: ['N', 'C', 'A'],
+      soncase_labels: ['Nouveaute', 'Confort', 'Argent'],
+      mobiles_detail: {
+        'Nouveaute': 'Il veut du grand format moderne — il a vu chez un ami un 120x60 cm imitation beton qu\'il a trouve tres beau et moderne.',
+        'Confort': 'Sa femme veut quelque chose de facile a entretenir, pas de joints qui noircissent, facile a nettoyer.',
+        'Argent': '1200 euros maxi. Il connait les prix et comparera. Artisan, il sait ce que ca coute.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, je veux changer le carrelage de mon salon, 32 m², c\'est vieux et casse par endroits.' },
+        { stage: 'Sur Nouveaute', son: 'N', signal: 'Signal NOUVEAUTE', text: 'J\'ai vu chez un copain un carrelage grand format imitation bois gris, format 120x60, ca faisait super moderne. Vous avez ca ?' },
+        { stage: 'Sur Confort', son: 'C', signal: 'Signal CONFORT', text: 'Ma femme veut surtout quelque chose de facile a entretenir. On a des enfants, le carrelage actuel les joints noircissent tout le temps, c\'est un cauchemar.' },
+        { stage: 'Sur technique', son: '', signal: '', text: 'Je peux faire la pose moi-meme, j\'ai deja fait. C\'est quoi la colle adaptee pour du grand format ?' },
+        { stage: 'Sur budget', son: 'A', signal: 'Signal ARGENT', text: 'Mon budget c\'est 1200 euros tout compris, colle, joint et le reste. J\'ai compare les prix, je sais a peu pres ce que ca vaut.' }
+      ],
+      objection: 'Le gres cerame grand format c\'est cher... il y a une option moins chere qui ressemble pareil ?',
+      reformulation_attendue: 'Donc si je comprends bien votre projet : vous voulez changer le carrelage de votre salon de 32 m². Vous visez un grand format imitation bois ou beton gris, style contemporain. Votre femme tient particulierement a des joints faciles a entretenir. Vous faites la pose vous-meme. Et votre budget global materiaux et pose est de 1200 euros. C\'est bien ca ?'
+    }
+  },
+  {
+    id: 'theo', name: 'Theo Daupiard', icon: '🍳', color: '#c87d2a',
+    enseigne: 'KIT-M — Saint-Pierre', univers: 'Cuisine en kit',
+    client: {
+      nom: 'Mme Riviere & M. Etheve — Couple, 35/38 ans',
+      job: 'Infirmiere + Electricien — Primo-accedants',
+      desc: 'Ce couple vient d\'acquerir sa premiere maison a Saint-Louis. Ils veulent equiper la cuisine qui est livree vide — il n\'y a rien. La piece fait 3,5 m x 2,6 m. Elle est fermee. Ils ont deux jeunes enfants de 4 et 7 ans. Ils cuisinent beaucoup, ils sont epicuriens. Budget cuisine complete avec electromenager : 5000 euros maximum.',
+      soncase: ['S', 'C', 'O'],
+      soncase_labels: ['Securite', 'Confort', 'Orgueil'],
+      mobiles_detail: {
+        'Securite': 'Deux jeunes enfants a la maison. Elle est infirmiere — tres sensible aux normes, materiaux non toxiques, securite plaque de cuisson.',
+        'Confort': 'Electricien, il est pratique. Il veut une cuisine fonctionnelle, bien organisee, qui facilite la vie. Ils cuisinent tous les soirs en famille.',
+        'Orgueil': 'Premiere maison — ils veulent quelque chose de beau dont ils seront fiers. Elle a prepare un moodboard Pinterest avec des cuisines modernes bois et blanc.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, on vient d\'acheter notre premiere maison et la cuisine est vide. Il faut tout installer, on ne sait pas par ou commencer.' },
+        { stage: 'Sur Securite', son: 'S', signal: 'Signal SECURITE', text: 'On a deux enfants de 4 et 7 ans... Je voulais vous demander, l\'induction c\'est plus securise que le gaz pour les enfants ?' },
+        { stage: 'Sur Orgueil', son: 'O', signal: 'Signal ORGUEIL', text: 'J\'ai fait un moodboard sur Pinterest, je cherche quelque chose de moderne, bois naturel et blanc mat. Je veux que ce soit vraiment beau.' },
+        { stage: 'Sur Confort', son: 'C', signal: 'Signal CONFORT', text: 'On cuisine tous les soirs en famille, on est epicuriens. Il nous faut de la place, un grand plan de travail et beaucoup de rangements.' },
+        { stage: 'Sur technique', son: '', signal: '', text: 'La piece fait 3 metres 50 sur 2 metres 60, il y a une fenetre sur le mur du fond. Est-ce qu\'on peut faire une cuisine en U ?' }
+      ],
+      objection: '5000 euros c\'est notre maximum absolu. On peut vraiment avoir tout ca dans ce budget ?',
+      reformulation_attendue: 'Je vous resume votre projet : vous equipez votre premiere cuisine de zero dans une piece de 3,5 m x 2,6 m avec une fenetre sur le fond. Vous avez deux jeunes enfants — la securite est prioritaire, notamment pour la plaque de cuisson. Vous aimez cuisiner en famille et avez besoin d\'espace et de rangements. Vous cherchez un style moderne bois et blanc. Budget global avec electromenager : 5000 euros. C\'est bien ca ?'
+    }
+  },
+  {
+    id: 'alyanna', name: 'Alyanna', icon: '🌿', color: '#007a40',
+    enseigne: 'Amenagement exterieur', univers: 'Terrasse & jardin',
+    client: {
+      nom: 'M. Payet — Bertrand, 54 ans',
+      job: 'Chef d\'entreprise — Particulier aise',
+      desc: 'Bertrand a une grande villa a Saint-Gilles avec une terrasse de 40 m² exposee plein ouest. Il recoit beaucoup professionnellement. Il veut transformer sa terrasse en veritable espace de reception outdoor. Le carrelage actuel glisse et est abime. Il vise la qualite premium, pas de compromis. Budget : 8000 euros, pas de limite stricte si ca le vaut.',
+      soncase: ['O', 'S', 'C'],
+      soncase_labels: ['Orgueil', 'Securite', 'Confort'],
+      mobiles_detail: {
+        'Orgueil': 'Il recoit des clients et partenaires professionnels. Sa terrasse doit reflechir sa reussite. Il parle de "prestige", d\'"impression".',
+        'Securite': 'Le carrelage glisse quand il pleut — il a deja eu un incident. Il veut quelque chose d\'absolument antiderapant et durable.',
+        'Confort': 'Il veut pouvoir utiliser la terrasse meme en plein soleil. Il pense a une pergola ou protection solaire.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, je veux refaire ma terrasse a Saint-Gilles. 40 m², plein ouest, carrelage actuel qui glisse. Je veux quelque chose de vraiment premium.' },
+        { stage: 'Sur Orgueil', son: 'O', signal: 'Signal ORGUEIL', text: 'Je recois des clients et associes professionnels regulierement chez moi. La terrasse, c\'est mon espace de representation. Ca doit faire son effet.' },
+        { stage: 'Sur Securite', son: 'S', signal: 'Signal SECURITE', text: 'Le carrelage actuel est dangereux quand il pleut. Il y a deux mois un invite a glisse. Je veux quelque chose certifie antiderapant, R11 minimum.' },
+        { stage: 'Sur Confort', son: 'C', signal: 'Signal CONFORT', text: 'Plein ouest ca tape fort l\'apres-midi. Est-ce que vous faites les pergolas aussi ? J\'aimerais pouvoir utiliser la terrasse meme quand il fait tres chaud.' },
+        { stage: 'Sur budget', son: '', signal: '', text: 'Je veux du beau et du durable. Pour le budget, j\'ai prevu environ 8000 euros mais si ca merite plus, on discute.' }
+      ],
+      objection: 'La pergola bioclimatique c\'est une belle option, mais ca depasse mon budget initial. On peut commencer sans et l\'ajouter apres ?',
+      reformulation_attendue: 'Si je vous resume : vous avez une terrasse de 40 m² a Saint-Gilles exposee plein ouest que vous voulez transformer en espace de reception premium. La priorite c\'est la securite antiderapante — R11 minimum. Vous souhaitez aussi une solution d\'ombrage pour l\'utiliser en plein apres-midi. Budget : environ 8000 euros avec de la souplesse si ca le justifie. C\'est bien cela ?'
+    }
+  },
+  {
+    id: 'kyrann', name: 'Kyrann', icon: '🪚', color: '#c85a00',
+    enseigne: 'Agencement sur-mesure', univers: 'Dressing & menuiserie',
+    client: {
+      nom: 'Mme Lebreton — Aurelie, 30 ans',
+      job: 'Commerciale — Locataire en appartement',
+      desc: 'Aurelie vit seule dans un T2 de 42 m² au Port. Elle a une petite chambre (9 m²) avec un renfoncement de 1,80 m de large et 0,60 m de profondeur qu\'elle veut transformer en dressing. Elle a enormement de vetements et de chaussures — le rangement est son principal probleme au quotidien. Elle veut quelque chose de joli car elle voit son dressing tous les matins. Budget : 600 a 800 euros.',
+      soncase: ['C', 'O', 'N'],
+      soncase_labels: ['Confort', 'Orgueil', 'Nouveaute'],
+      mobiles_detail: {
+        'Confort': 'Elle n\'a plus nulle part ou ranger. Ses vetements sont sur des chaises et dans des sacs. Elle veut un rangement parfait, tout a portee de main le matin.',
+        'Orgueil': 'Elle voit son dressing tous les matins. Elle veut quelque chose d\'esthetique, pas juste fonctionnel. Elle a des references sur Pinterest.',
+        'Nouveaute': 'Elle a vu des dressings avec eclairage LED integre automatique, des tiroirs avec separateurs — elle veut quelque chose de moderne et bien pense.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, j\'ai un renfoncement dans ma chambre, 1 metre 80 de large, et je veux en faire un dressing. Vous faites ca ?' },
+        { stage: 'Sur Confort', son: 'C', signal: 'Signal CONFORT', text: 'Je n\'ai vraiment plus de rangement. Mes vetements sont partout, c\'est le chaos tous les matins quand je cherche quelque chose. C\'est mon probleme numero un.' },
+        { stage: 'Sur Orgueil', son: 'O', signal: 'Signal ORGUEIL', text: 'Je veux quelque chose de joli aussi, pas juste des planches. Je vois ce dressing tous les matins, j\'ai envie d\'etre de bonne humeur en l\'ouvrant.' },
+        { stage: 'Sur Nouveaute', son: 'N', signal: 'Signal NOUVEAUTE', text: 'J\'ai vu sur Instagram des dressings avec des lumieres qui s\'allument quand on ouvre la porte... Vous faites ca aussi ?' },
+        { stage: 'Sur besoin', son: '', signal: '', text: 'Il me faut de la place pour beaucoup de robes et jupes longues, des chaussures — j\'en ai vraiment beaucoup — et des tiroirs pour les accessoires.' }
+      ],
+      objection: 'L\'eclairage LED integre ca rajoute combien ? Parce que j\'ai un budget assez serré...',
+      reformulation_attendue: 'Si je vous resumes : vous avez un renfoncement de 1,80 m de large dans votre chambre a transformer en dressing. Votre besoin prioritaire c\'est le rangement — beaucoup de robes longues, des chaussures en grande quantite, et des tiroirs pour les accessoires. Vous voulez aussi quelque chose d\'esthetique avec un eclairage integre. Budget entre 600 et 800 euros. C\'est bien ca ?'
+    }
+  },
+  {
+    id: 'anthony', name: 'Anthony', icon: '🎨', color: '#c80020',
+    enseigne: 'Negoce / GSB peinture', univers: 'Peinture interieure',
+    client: {
+      nom: 'M. Grondin — Pascal, 56 ans',
+      job: 'Retraite — Proprietaire',
+      desc: 'Pascal vient de prendre sa retraite et veut profiter de son temps libre pour rafraichir toute sa maison. 4 pieces a peindre : salon 30 m², 2 chambres de 12 m² et une salle de bain humide. Il a un fils qui va l\'aider. Il veut des couleurs tendance, il a amene des echantillons. Il ne veut pas refaire ca dans 5 ans — il veut que ca tienne. Budget : pas de contrainte, il veut de la qualite.',
+      soncase: ['S', 'N', 'O'],
+      soncase_labels: ['Securite', 'Nouveaute', 'Orgueil'],
+      mobiles_detail: {
+        'Securite': 'Il veut quelque chose qui tient dans le temps — il ne veut pas refaire ca dans 3 ans. Peinture lavable, resistante aux chocs.',
+        'Nouveaute': 'Il a amene des echantillons de couleurs tendance vus dans un magazine deco. Il veut etre dans l\'air du temps.',
+        'Orgueil': 'Il a invite toute la famille pour Noel cette annee. La maison doit etre impeccable. Il parle de "renovation complete".'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, je viens de prendre ma retraite et je veux en profiter pour tout refaire la peinture chez moi. Salon, deux chambres, salle de bain.' },
+        { stage: 'Sur Securite', son: 'S', signal: 'Signal SECURITE', text: 'Je veux quelque chose qui tient vraiment longtemps. La derniere fois on avait pris de la peinture pas chere, ca a commence a jaunir au bout de 2 ans. Cette fois c\'est la derniere.' },
+        { stage: 'Sur Nouveaute', son: 'N', signal: 'Signal NOUVEAUTE', text: 'J\'ai amene ca... (montre magazine) J\'aime bien ce terracotta pour le salon et ce vert sauge pour la chambre. Vous faites les couleurs sur commande ?' },
+        { stage: 'Sur Orgueil', son: 'O', signal: 'Signal ORGUEIL', text: 'J\'ai invite toute la famille pour Noel. Les enfants, les petits-enfants... je veux que la maison soit vraiment belle, que ca fasse son effet quand ils arrivent.' },
+        { stage: 'Sur technique', son: '', signal: '', text: 'Pour la salle de bain il faut quelque chose de special ? Parce que c\'est souvent humide.' }
+      ],
+      objection: 'Vous m\'avez dit une peinture a 45 euros le pot... celle a 28 euros c\'est vraiment moins bien ?',
+      reformulation_attendue: 'Je recapitule votre projet : vous souhaitez peindre votre salon de 30 m², deux chambres de 12 m² et votre salle de bain humide. Vous cherchez une peinture qui tient dans le temps — au moins 10 ans. Vous avez des couleurs tendance en tete : terracotta pour le salon et vert sauge pour la chambre. Votre fils vous aidera pour la pose. Et vous voulez un resultat impeccable pour un evenement familial de fin d\'annee. C\'est bien ca ?'
+    }
+  },
+  {
+    id: 'kyllian', name: 'Kyllian Fontaine', icon: '🪵', color: '#c87d2a',
+    enseigne: 'CATENA PRO — Le Tampon', univers: 'Bardage bois Classe 4',
+    client: {
+      nom: 'M. Morel — David, 43 ans',
+      job: 'Enseignant — Proprietaire, bon bricoleur',
+      desc: 'David a fait construire sa maison aux Hauts de Saint-Pierre il y a 3 ans. La facade en parpaing brut lui deplait. Il veut l\'habiller avec du bardage bois pour un rendu naturel et chaleureux. Il a vu des maisons dans les hauts avec ce type de facade et adore le rendu. Il peut faire la pose lui-meme les week-ends. Sa femme est enseignante aussi — ils ont un budget raisonnable mais pas illimite : environ 2500 euros.',
+      soncase: ['E', 'O', 'C'],
+      soncase_labels: ['Environnement', 'Orgueil', 'Confort'],
+      mobiles_detail: {
+        'Environnement': 'Tres sensible a l\'ecologie. Il vient en velo, il parle de sa maison bioclimatique, il veut des materiaux naturels et durables.',
+        'Orgueil': 'Il a admire des maisons en bardage bois dans les hauts. Il veut le meme rendu unique et chaleureux — quelque chose qui se distingue des enduits classiques.',
+        'Confort': 'Il veut faire la pose lui-meme le week-end, progressivement. Il a besoin que le systeme soit logique et accessible pour un bon bricoleur.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, j\'ai une maison dans les Hauts de Saint-Pierre avec une facade en parpaing brut. Je veux la revetir en bois, du bardage naturel.' },
+        { stage: 'Sur Environnement', son: 'E', signal: 'Signal ENVIRONNEMENT', text: 'Je veux du materiau naturel, pas du composite plastique. Le bois c\'est renouvelable, je veux quelque chose de propre pour l\'environnement.' },
+        { stage: 'Sur Orgueil', son: 'O', signal: 'Signal ORGUEIL', text: 'J\'ai vu des maisons dans les hauts avec ce bardage, ca donne vraiment un cachet incroyable. Dans mon quartier tout le monde a de l\'enduit, je veux me differencier.' },
+        { stage: 'Sur Confort', son: 'C', signal: 'Signal CONFORT', text: 'Je vais le faire moi-meme le week-end. Il faut que le systeme soit logique. Qu\'est-ce qu\'il faut exactement comme support et fixation ?' },
+        { stage: 'Sur technique', son: '', signal: '', text: 'Pourquoi classe 4 specifiquement ? Ma maison est en altitude, il pleut souvent, est-ce important ?' }
+      ],
+      objection: 'Le pare-pluie membrane ca me semble superflu... le bois naturel ca respire non, sans membrane ca marche pas ?',
+      reformulation_attendue: 'Si je vous resumes : vous avez une facade de maison dans les Hauts de Saint-Pierre que vous souhaitez habiller avec du bardage bois naturel — pas de composite. Vous voulez un materiau ecologique et certifie. Ca doit avoir du cachet et vous distinguer des facades enduit classiques. Vous ferez la pose vous-meme le week-end. Et votre budget est d\'environ 2500 euros. C\'est bien ca ?'
+    }
+  },
+  {
+    id: 'romain', name: 'Romain', icon: '🛋️', color: '#c89000',
+    enseigne: 'BUT — ZAC Canabady', univers: 'Electromenager & mobilier',
+    client: {
+      nom: 'Mme Fontaine — Sandra, 28 ans',
+      job: 'Secretaire medicale — Jeune menage',
+      desc: 'Sandra et son compagnon viennent d\'avoir leur premier enfant (3 mois). Ils emmenagent dans un appartement F3 plus grand. Sandra vient seule en magasin. Ils ont besoin de plusieurs choses : refrigerateur plus grand, machine a laver, et equipement pour la chambre de bebe. Elle veut de la qualite mais ils remboursent un credit. Budget : 2000 euros environ.',
+      soncase: ['S', 'A', 'Sy'],
+      soncase_labels: ['Securite', 'Argent', 'Sympathie'],
+      mobiles_detail: {
+        'Securite': 'Elle a un bebe de 3 mois. Elle parle de norme CE, de matelas adapte, d\'electromenager classe energetique. Elle veut des produits certifies surs.',
+        'Argent': 'Ils remboursent un credit. 2000 euros maximum. Tres sensible au financement et aux economies long terme (consommation electricite).',
+        'Sympathie': 'Elle vient seule, un peu depassee, avec le bebe surement en tete. Elle a besoin d\'etre guidee, rassurance, accompagnee dans ses choix.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, on vient d\'avoir un bebe et on demenage dans un F3 plus grand. J\'ai besoin de plusieurs choses, un frigo plus grand, une machine a laver et pour la chambre de bebe.' },
+        { stage: 'Sur Securite', son: 'S', signal: 'Signal SECURITE', text: 'Pour le bebe surtout — il faut que ce soit des produits certifies, surs. Le matelas de bebe notamment, j\'ai lu que c\'etait important les normes.' },
+        { stage: 'Sur Sympathie', son: 'Sy', signal: 'Signal SYMPATHIE', text: 'Honnement je suis un peu perdue, il y a tellement de choix... Vous pouvez m\'aider a prioriser ce dont j\'ai le plus besoin en premier ?' },
+        { stage: 'Sur Argent', son: 'A', signal: 'Signal ARGENT', text: 'On a un credit en cours pour l\'appartement. Vous faites le paiement en plusieurs fois ? Et l\'electromenager classe A++ ca consomme vraiment moins ?' },
+        { stage: 'Sur besoin', son: '', signal: '', text: 'Le frigo actuel fait 150 litres, c\'est vraiment trop petit maintenant. Et la machine a laver est en panne depuis une semaine.' }
+      ],
+      objection: 'La machine a laver que vous me montrez est bien mais je l\'ai vue moins chere ailleurs sur internet...',
+      reformulation_attendue: 'Je vous resumes ce qu\'on a identifie ensemble : vous avez besoin en priorite d\'une machine a laver — urgente car en panne — et d\'un refrigerateur plus grand pour remplacer votre 150 litres actuel. Pour la chambre de bebe, vous cherchez du materiel certifie et sur. Votre budget est de 2000 euros, avec une preference pour le financement echelonne. C\'est bien ca ?'
+    }
+  },
+  {
+    id: 'roman', name: 'Roman', icon: '⚡', color: '#009de0',
+    enseigne: 'CATOI ZI n2 — Saint-Pierre', univers: 'Electroportatif Metabo',
+    client: {
+      nom: 'M. Dijoux — Fabrice, 40 ans',
+      job: 'Artisan carreleur — Independant depuis 5 ans',
+      desc: 'Fabrice est carreleur independant avec un ouvrier. Sa perceuse percussion Makita a rendu l\'ame au milieu d\'un gros chantier la semaine derniere. Il a du louer du materiel en urgence — tres couteux. Il cherche un remplacement serieux. Il utilise sa perceuse environ 6h par jour. Il est ouvert a changer de marque si c\'est justifie. Budget indicatif : 400 a 600 euros pour l\'outil complet pret a l\'emploi.',
+      soncase: ['S', 'A', 'C'],
+      soncase_labels: ['Securite', 'Argent', 'Confort'],
+      mobiles_detail: {
+        'Securite': 'La panne au milieu d\'un chantier lui a coute tres cher en location et en retard. Il veut un outil fiable avec un SAV rapide. Il ne peut plus se permettre une panne.',
+        'Argent': 'La semaine de location lui a coute 180 euros. Il calcule le ROI de chaque investissement. 400 a 600 euros pour un outil qui dure. Ouvert au meilleur rapport qualite-prix.',
+        'Confort': 'Sa perceuse actuelle etait lourde, les vibrations lui faisaient mal aux bras apres 6h de travail. Il veut quelque chose d\'ergonomique.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, ma perceuse percussion a lache la semaine derniere en plein chantier. J\'ai besoin d\'un remplacement serieux, je suis carreleur.' },
+        { stage: 'Sur Securite', son: 'S', signal: 'Signal SECURITE', text: 'La panne m\'a coute tres cher — location, retard... Si ca me refait ca j\'ai un gros probleme. Je veux quelque chose de fiable et si ca tombe en panne c\'est comment le SAV ici ?' },
+        { stage: 'Sur Argent', son: 'A', signal: 'Signal ARGENT', text: 'La location m\'a coute 180 euros la semaine. Pour un bon outil qui dure, j\'ai prevu 400 a 600 euros. Mais si vous me prouvez que ca vaut le coup de mettre plus, je suis ouvert.' },
+        { stage: 'Sur Confort', son: 'C', signal: 'Signal CONFORT', text: 'Aussi, ma vieille Makita elle etait lourde et les vibrations... apres 6 heures de percage beton, j\'avais mal aux bras. C\'est quoi la technologie pour reduire les vibrations ?' },
+        { stage: 'Sur usage', son: '', signal: '', text: 'Je l\'utilise surtout pour percer dans du beton dense et du carrelage epais. C\'est du SDS-Plus qu\'il me faut non ?' }
+      ],
+      objection: 'Vous m\'avez convaincu pour le Metabo, mais j\'ai du Makita chez moi, les batteries ca va pas etre compatible...',
+      reformulation_attendue: 'Voila ce que j\'ai compris de votre besoin : vous etes carreleur independant, vous percez dans du beton dense environ 6h par jour. Votre priorite c\'est la fiabilite — une panne vous coute tres cher. Vous voulez aussi reduire les vibrations pour votre confort sur la duree. Budget entre 400 et 600 euros pour un kit operationnel. Et vous avez besoin d\'un SAV rapide en cas de probleme. C\'est bien ca ?'
+    }
+  },
+  {
+    id: 'adele', name: 'Adele', icon: '🔩', color: '#7000c8',
+    enseigne: 'Grossiste aluminium', univers: 'Composants menuiserie alu',
+    client: {
+      nom: 'M. Armand — Michel, 62 ans',
+      job: 'Artisan menuisier alu — Patron de 4 salaries',
+      desc: 'Michel est un client fidele depuis 8 ans. Il vient passer une grosse commande pour 3 chantiers en cours. Il est legerement contrarie car la derniere livraison avait 2 profiles tordus qui lui ont fait perdre du temps. Il a aussi un concurrent qui le sollicite avec des tarifs agressifs. Il veut parler des prix ET de la qualite. Commande estimee : 3000 a 4000 euros.',
+      soncase: ['A', 'S', 'Sy'],
+      soncase_labels: ['Argent', 'Securite', 'Sympathie'],
+      mobiles_detail: {
+        'Argent': 'Un concurrent lui propose 10% de remise. Il est venu pour en parler. Son volume justifie une negociation. Il souhaite aussi des delais de paiement.',
+        'Securite': 'Les 2 profiles tordus ont cause un retard chantier. Il veut une garantie qualite et un engagement sur les delais de livraison.',
+        'Sympathie': 'Client depuis 8 ans. Il est contrarie mais reste loyal. Il veut etre reconnu, valorise. La relation commerciale compte autant que le prix.'
+      },
+      repliques: [
+        { stage: 'Entree', son: '', signal: '', text: 'Bonjour, je viens passer ma commande pour mes 3 chantiers. Mais j\'ai aussi des choses a vous dire sur la derniere livraison.' },
+        { stage: 'Sur Securite', son: 'S', signal: 'Signal SECURITE', text: 'La derniere livraison — il y avait 2 profiles tordus. Ca m\'a fait perdre une journee complete sur le chantier, plus le retour de marchandise. C\'est inadmissible.' },
+        { stage: 'Sur Sympathie', son: 'Sy', signal: 'Signal SYMPATHIE', text: 'Ca fait 8 ans que je commande chez vous. 8 ans. J\'esperais que ca se passe mieux que ca. Un bon client ca se respecte non ?' },
+        { stage: 'Sur Argent', son: 'A', signal: 'Signal ARGENT', text: 'J\'ai eu un autre fournisseur qui m\'a contacte la semaine derniere. Il m\'a propose 10% de remise sur les profiles. Vous pouvez vous aligner ?' },
+        { stage: 'Sur commande', son: '', signal: '', text: 'Pour les 3 chantiers j\'ai besoin de profiles cadre et ouvrant en 6 metres, joints EPDM et quincaillerie. La commande doit etre livree avant la fin de la semaine.' }
+      ],
+      objection: 'Le concurrent me propose 10% et il m\'assure une livraison en 48h... Pourquoi je resterais ici ?',
+      reformulation_attendue: 'Je vous entends et je vais etre claire. Vous avez deux sujets importants : d\'abord un incident de qualite sur la derniere livraison qui vous a cause un retard chantier — c\'est inacceptable et nous devons y repondre. Ensuite une question de tarifs face a une proposition concurrente. Et vous avez une commande urgente pour 3 chantiers avec livraison avant la fin de semaine. C\'est bien ca ?'
+    }
+  }
+];
+
+// ══════════════════════════
+//  GRILLE — CRITERES
+// ══════════════════════════
+var criteres = [
+  {
+    section: 'ACCUEIL & PRISE DE CONTACT — C12.1',
+    color: '#b84500',
+    items: [
+      { id: 'a1', label: 'Salutation et phrase d\'accueil', desc: 'Bonjour clair, sourire visible, contact visuel, ton chaleureux', pts: 3 },
+      { id: 'a2', label: 'Presentation personnelle', desc: 'Se presente par son prenom et son rayon / specialite', pts: 3 },
+      { id: 'a3', label: 'Posture et disponibilite', desc: 'Se deplace vers le client, posture ouverte, pas de bras croises, badge visible', pts: 3 },
+      { id: 'a4', label: 'Amorce naturelle de la decouverte', desc: 'Transition fluide vers la decouverte : "Vous avez un projet ?", "Je peux vous aider ?"', pts: 3 }
+    ]
+  },
+  {
+    section: 'QUESTIONNEMENT — C12.2',
+    color: '#0050c0',
+    items: [
+      { id: 'q1', label: 'Questions ouvertes utilisees', desc: 'Au moins 4 questions ouvertes pertinentes (quoi, combien, comment, pourquoi…)', pts: 3 },
+      { id: 'q2', label: 'Questionnement structure CQQCOQP', desc: 'Couvre plusieurs dimensions : usage, lieu, delai, budget, qui realise', pts: 3 },
+      { id: 'q3', label: 'Question sur le budget', desc: 'Le budget est aborde naturellement sans brusquerie', pts: 3 },
+      { id: 'q4', label: 'Question sur la faisabilite / contraintes', desc: 'Dimensions, support, contraintes techniques selon l\'univers', pts: 3 },
+      { id: 'q5', label: 'Pertinence des questions au contexte', desc: 'Les questions sont adaptees a l\'univers specifique (cuisine ≠ peinture ≠ electroportatif)', pts: 3 }
+    ]
+  },
+  {
+    section: 'ECOUTE ACTIVE & DETECTION SONCASE — C12.2',
+    color: '#006a38',
+    items: [
+      { id: 'e1', label: 'Ecoute active visible', desc: 'Hoche la tete, laisse le client finir, ne coupe pas la parole, prend des notes', pts: 3 },
+      { id: 'e2', label: 'Detection du mobile principal', desc: 'Identifie le mobile d\'achat dominant (Securite / Orgueil / Nouveaute / Confort / Argent…)', pts: 3 },
+      { id: 'e3', label: 'Detection des mobiles secondaires', desc: 'Identifie au moins un second mobile d\'achat complementaire', pts: 3 },
+      { id: 'e4', label: 'Traitement de l\'information signal', desc: 'Reagit aux signaux du client en adaptant ses questions suivantes', pts: 3 }
+    ]
+  },
+  {
+    section: 'REFORMULATION — C12.2',
+    color: '#c08800',
+    items: [
+      { id: 'r1', label: 'Reformulation proposee spontanement', desc: 'L\'eleve reformule sans que le jury ait besoin de le demander', pts: 3 },
+      { id: 'r2', label: 'Completude de la reformulation', desc: 'La reformulation couvre : le projet, les dimensions / contexte, le budget, et les mobiles', pts: 3 },
+      { id: 'r3', label: 'Mobiles d\'achat integres dans la reformulation', desc: 'La reformulation reprend au moins un mobile SONCASE detecte en utilisant les mots du client', pts: 3 },
+      { id: 'r4', label: 'Validation par le client', desc: 'Pose la question de validation : "C\'est bien ca ?", "Ai-je bien compris ?"', pts: 3 }
+    ]
+  }
+];
+
+var grilleScores = {};
+
+// ══════════════════════════
+//  RENDER STUDENTS
+// ══════════════════════════
+function renderStudentsGrid() {
+  var grid = document.getElementById('studentsGrid');
+  var jurySelect = document.getElementById('gEleve');
+  var ficheSelect = document.getElementById('ficheEleveSelect');
+  students.forEach(function(s) {
+    var card = document.createElement('div');
+    card.className = 'student-card';
+    card.innerHTML =
+      '<div style="font-size:1.3rem;margin-bottom:0.4rem">' + s.icon + '</div>' +
+      '<div class="sc-name">' + s.name + '</div>' +
+      '<div class="sc-role">' + s.enseigne + '</div>' +
+      '<span class="sc-tag" style="background:' + hexDim(s.color) + ';color:' + s.color + '">' + s.univers + '</span>';
+    card.onclick = function() {
+      document.querySelectorAll('.student-card').forEach(function(c) { c.classList.remove('selected'); });
+      card.classList.add('selected');
+      showScenario(s);
+    };
+    grid.appendChild(card);
+    var opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.name + ' — ' + s.univers;
+    jurySelect.appendChild(opt.cloneNode(true));
+    ficheSelect.appendChild(opt);
+  });
+}
+
+function hexDim(hex) {
+  return hex + '18';
+}
+
+// ══════════════════════════
+//  SHOW SCENARIO
+// ══════════════════════════
+function showScenario(s) {
+  var display = document.getElementById('scenarioDisplay');
+  display.style.display = 'block';
+  var chipsHtml = s.client.soncase.map(function(k, i) {
+    return '<span class="son-chip son-chip-' + k + '">' + s.client.soncase_labels[i] + '</span>';
+  }).join('');
+  var mobilesHtml = Object.entries(s.client.mobiles_detail).map(function(kv) {
+    return '<div style="margin-bottom:0.6rem"><div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#d4824a;margin-bottom:0.2rem">' + kv[0] + '</div><div style="font-size:0.84rem;opacity:0.8;line-height:1.6">' + kv[1] + '</div></div>';
+  }).join('');
+  var repliquesHtml = s.client.repliques.map(function(r) {
+    var signalHtml = r.signal ? '<div class="replique-signal">↗ ' + r.signal + '</div>' : '';
+    return '<div class="replique-item"><div class="replique-stage">' + r.stage + '</div>' + r.text + signalHtml + '</div>';
+  }).join('');
+
+  display.innerHTML =
+    '<div class="scenario-envelope" style="margin-top:1.2rem">' +
+      '<div class="scenario-top" style="border-left:5px solid ' + s.color + '">' +
+        '<div>' +
+          '<h2>' + s.icon + ' ' + s.name + ' — Fiche client confidentielle</h2>' +
+          '<p>' + s.enseigne + ' — ' + s.univers + '</p>' +
+        '</div>' +
+        '<div style="display:flex;gap:0.5rem;flex-wrap:wrap">' +
+          '<span class="secret-badge">🔒 CLIENT SIMULATEUR UNIQUEMENT</span>' +
+          '<button onclick="window.print()" style="background:rgba(255,255,255,0.15);color:#f8f5f0;border:1px solid rgba(255,255,255,0.3);border-radius:7px;padding:0.4rem 0.9rem;font-family:\'DM Sans\',sans-serif;font-weight:600;font-size:0.8rem;cursor:pointer">🖨 Imprimer</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="scenario-body">' +
+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem">' +
+
+          '<div>' +
+            '<div class="client-profile-box">' +
+              '<div class="client-name-big">' + s.client.nom + '</div>' +
+              '<div class="client-job-big">' + s.client.job + '</div>' +
+              '<div class="client-desc">' + s.client.desc + '</div>' +
+              '<div style="margin-top:0.8rem;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;opacity:0.5;margin-bottom:0.4rem">Mobiles d\'achat</div>' +
+              '<div class="soncase-reveal">' + chipsHtml + '</div>' +
+            '</div>' +
+            '<div style="margin-top:0.8rem">' +
+              '<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;opacity:0.5;margin-bottom:0.6rem">Detail des mobiles</div>' +
+              mobilesHtml +
+            '</div>' +
+          '</div>' +
+
+          '<div>' +
+            '<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;opacity:0.5;margin-bottom:0.6rem">Repliques a utiliser par etape</div>' +
+            repliquesHtml +
+            '<div style="margin-top:0.8rem;background:rgba(200,0,32,0.15);border:1px solid rgba(200,0,32,0.3);border-radius:9px;padding:0.8rem 1rem">' +
+              '<div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#f0a0a0;margin-bottom:0.3rem">Objection a placer</div>' +
+              '<div style="font-size:0.84rem;opacity:0.85;font-style:italic">' + s.client.objection + '</div>' +
+            '</div>' +
+          '</div>' +
+
+        '</div>' +
+
+        '<div style="background:rgba(212,130,74,0.12);border:1px solid rgba(212,130,74,0.3);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem">' +
+          '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#d4824a;margin-bottom:0.5rem">Reformulation attendue de l\'eleve</div>' +
+          '<div style="font-size:0.84rem;line-height:1.75;opacity:0.85;font-style:italic">' + s.client.reformulation_attendue + '</div>' +
+        '</div>' +
+
+        '<div class="consignes-box">' +
+          '<h4>Instructions client simulateur</h4>' +
+          '<ul>' +
+            '<li>Reste dans le personnage decrit. Ne donne pas d\'informations que le vendeur n\'a pas demandees.</li>' +
+            '<li>Utilise les repliques dans l\'ordre en les adaptant naturellement a la conversation.</li>' +
+            '<li>Emets les signaux SONCASE indiques — laisse l\'eleve les detecter seul.</li>' +
+            '<li>Place l\'objection apres que l\'eleve a commence a presenter sa solution.</li>' +
+            '<li>Si l\'eleve oublie de demander quelque chose d\'important, ne le souffle pas.</li>' +
+            '<li>Valide ou corrige la reformulation finale selon qu\'elle est correcte ou non.</li>' +
+          '</ul>' +
+        '</div>' +
+
+      '</div>' +
+    '</div>';
+
+  display.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ══════════════════════════
+//  FICHE ELEVE
+// ══════════════════════════
+function updateFicheEleve() {
+  var id = document.getElementById('ficheEleveSelect').value;
+  var s = students.find(function(st) { return st.id === id; });
+  var content = document.getElementById('ficheEleveContent');
+  if (!s) { content.innerHTML = ''; return; }
+
+  content.innerHTML =
+    '<div class="instruction-eleve">' +
+      '<div class="instruction-header">' +
+        '<h3>🎯 Epreuve E2 — Phase 1 — Fiche de preparation eleve</h3>' +
+        '<p>' + s.name + ' — ' + s.enseigne + ' — ' + s.univers + '</p>' +
+      '</div>' +
+      '<div class="instruction-body">' +
+
+        '<div class="instr-block">' +
+          '<h4>🕐 Deroulement</h4>' +
+          '<ul>' +
+            '<li><strong>30 minutes de preparation</strong> : lis les consignes, prepare ta fiche vendeur, anticipe les questions que tu vas poser.</li>' +
+            '<li><strong>15 a 20 minutes de passage</strong> : accueille le client, decouvre ses besoins, reformule et commence ta proposition.</li>' +
+            '<li>Tu ne connais pas le profil du client a l\'avance. Tu vas le decouvrir par le questionnement.</li>' +
+          '</ul>' +
+        '</div>' +
+
+        '<div class="instr-block">' +
+          '<h4>🎯 Ce qui est evalue aujourd\'hui</h4>' +
+          '<ul>' +
+            '<li><strong>L\'accueil</strong> : ta phrase d\'accueil, ta presentation, ta posture</li>' +
+            '<li><strong>Le questionnement</strong> : la qualite, la pertinence et la structure de tes questions</li>' +
+            '<li><strong>L\'ecoute</strong> : tu detectes les mobiles d\'achat SONCASE du client</li>' +
+            '<li><strong>La reformulation</strong> : tu reformules le projet en integrant les mobiles detectes</li>' +
+          '</ul>' +
+        '</div>' +
+
+        '<div class="instr-block">' +
+          '<h4>📍 Ton contexte</h4>' +
+          '<div class="instr-scenario-box">' +
+            '<div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem">' + s.icon + ' ' + s.enseigne + '</div>' +
+            '<div style="font-size:0.84rem;color:var(--text2);line-height:1.7">Univers : <strong>' + s.univers + '</strong><br>Tu es vendeur(se) dans ce rayon. Un client entre. Il a un projet. Tu ne sais rien d\'autre.</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="instr-block">' +
+          '<h4>📝 Prepare pendant les 30 minutes</h4>' +
+          '<ul>' +
+            '<li>Liste les <strong>10 questions ouvertes</strong> que tu pourrais poser a un client dans ton univers</li>' +
+            '<li>Pense au CQQCOQP : Combien ? Quoi ? Qui ? Comment ? Ou ? Quand ? Pourquoi ?</li>' +
+            '<li>Prepare ta <strong>phrase d\'accueil</strong> et ta transition vers la decouverte</li>' +
+            '<li>Rappelle-toi les <strong>7 mobiles SONCASE</strong> et leurs signaux</li>' +
+            '<li>Prepare ta <strong>trame de reformulation</strong> : projet + dimensions + budget + mobiles + validation</li>' +
+          '</ul>' +
+        '</div>' +
+
+        '<div style="background:var(--surface2);border-radius:10px;padding:1rem 1.2rem;margin-top:0.5rem">' +
+          '<div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:0.7rem">📋 Brouillon — Questions a preparer</div>' +
+          '<div style="display:flex;flex-direction:column;gap:0.5rem">' +
+            generateBrouillonLines(8) +
+          '</div>' +
+        '</div>' +
+
+        '<div style="background:var(--surface2);border-radius:10px;padding:1rem 1.2rem;margin-top:0.8rem">' +
+          '<div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:0.7rem">📋 Trame de reformulation</div>' +
+          '<div style="font-size:0.84rem;color:var(--text2);line-height:2;padding-left:0.5rem">' +
+            '"Si je vous resumes bien : vous souhaitez _____________________, dans/pour _____________________, <br> vous tenez particulierement a _____________________, <br> votre budget est de _____________________, <br> et ___________________. C\'est bien ca ?"' +
+          '</div>' +
+        '</div>' +
+
+        '<div style="margin-top:1rem;background:#fff3d0;border:1px solid #e8c040;border-radius:9px;padding:0.9rem 1rem">' +
+          '<div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:0.82rem;color:#906000;margin-bottom:0.4rem">⚠️ Rappel SONCASE</div>' +
+          '<div style="font-size:0.83rem;color:#604000;line-height:1.9">' +
+            '<strong>S</strong>ecurite — <strong>O</strong>rgueil — <strong>N</strong>ouveaute — <strong>C</strong>onfort — <strong>A</strong>rgent — <strong>S</strong>ympathie — <strong>E</strong>nvironnement' +
+          '</div>' +
+        '</div>' +
+
+      '</div>' +
+    '</div>';
+}
+
+function generateBrouillonLines(n) {
+  var html = '';
+  for (var i = 1; i <= n; i++) {
+    html += '<div style="font-size:0.82rem;color:var(--text3);padding:0.3rem 0;border-bottom:1px dashed var(--border)">' + i + '. ___________________________________________________________________________________________</div>';
+  }
+  return html;
+}
+
+// ══════════════════════════
+//  GRILLE JURY
+// ══════════════════════════
+function buildGrille() {
+  var container = document.getElementById('grilleContainer');
+  container.innerHTML = '';
+  criteres.forEach(function(section) {
+    var secDiv = document.createElement('div');
+    secDiv.className = 'critere-section';
+    var totalPts = section.items.reduce(function(acc, i) { return acc + i.pts; }, 0);
+    var header = document.createElement('div');
+    header.className = 'critere-section-header';
+    header.style.background = section.color;
+    header.innerHTML = '<span>' + section.section + '</span><span class="section-score-mini">/ ' + totalPts + ' pts</span>';
+    secDiv.appendChild(header);
+    var table = document.createElement('table');
+    table.className = 'critere-table';
+    table.innerHTML = '<thead><tr><th style="width:38%">Critere</th><th>Ce qu\'on observe</th><th style="width:180px;text-align:center">Note (0 — 1 — 2 — 3)</th><th style="width:170px">Observations</th></tr></thead>';
+    var tbody = document.createElement('tbody');
+    section.items.forEach(function(item) {
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="critere-desc"><strong>' + item.label + '</strong><small>' + item.desc + '</small></td>' +
+        '<td></td>' +
+        '<td><div class="score-radios" id="sr_' + item.id + '"></div></td>' +
+        '<td><textarea class="obs-ta" id="obs_' + item.id + '" placeholder="Note..." rows="2"></textarea></td>';
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    secDiv.appendChild(table);
+    container.appendChild(secDiv);
+  });
+
+  criteres.forEach(function(section) {
+    section.items.forEach(function(item) {
+      var sr = document.getElementById('sr_' + item.id);
+      if (!sr) return;
+      [0, 1, 2, 3].forEach(function(v) {
+        var btn = document.createElement('div');
+        btn.className = 'score-radio';
+        btn.textContent = v;
+        btn.setAttribute('data-id', item.id);
+        btn.setAttribute('data-val', v);
+        btn.onclick = function() {
+          var id = this.getAttribute('data-id');
+          var val = parseInt(this.getAttribute('data-val'));
+          grilleScores[id] = val;
+          document.querySelectorAll('[data-id="' + id + '"]').forEach(function(b) { b.className = 'score-radio'; });
+          this.className = 'score-radio s' + val;
+          updateGrilleScore();
+        };
+        sr.appendChild(btn);
+      });
+    });
+  });
+}
+
+function updateGrilleScore() {
+  var total = 0;
+  var max = 0;
+  criteres.forEach(function(section) {
+    section.items.forEach(function(item) {
+      max += item.pts;
+      if (grilleScores[item.id] !== undefined) total += grilleScores[item.id];
+    });
+  });
+  document.getElementById('scoreTotal').innerHTML = total + ' <span style="font-size:1.2rem;color:var(--text3)">/ ' + max + '</span>';
+  document.getElementById('gScoreBig').textContent = total;
+  var pct = Math.round(total / max * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  var fill = document.getElementById('scoreFill');
+  fill.style.width = pct + '%';
+  fill.style.background = pct >= 80 ? 'var(--green)' : pct >= 60 ? 'var(--blue)' : pct >= 40 ? 'var(--gold)' : 'var(--red)';
+  var mention = pct >= 80 ? 'Tres bien — Maitrise les etapes d\'accueil et de decouverte' :
+                pct >= 65 ? 'Bien — Progresser sur les points faibles identifies' :
+                pct >= 50 ? 'Assez bien — Revoir la structure du questionnement et la reformulation' :
+                'Insuffisant — Travail intensif necessaire sur l\'ecoute et le SONCASE';
+  document.getElementById('scoreMention').textContent = mention;
+}
+
+function resetGrille() {
+  grilleScores = {};
+  document.querySelectorAll('.score-radio').forEach(function(b) { b.className = 'score-radio'; });
+  document.querySelectorAll('.obs-ta').forEach(function(t) { t.value = ''; });
+  document.querySelectorAll('.avis-ta').forEach(function(t) { t.value = ''; });
+  document.getElementById('gEleve').value = '';
+  document.getElementById('gJury').value = '';
+  document.getElementById('gScenario').value = '';
+  document.getElementById('gEnseigne').value = '';
+  document.getElementById('gDuree').value = '';
+  updateGrilleScore();
+}
+
+function exportGrille() {
+  var eleve = document.getElementById('gEleve').selectedOptions[0].text || 'Non renseigne';
+  var jury = document.getElementById('gJury').value || 'Non renseigne';
+  var date = document.getElementById('gDate').value || 'Non renseignee';
+  var scenario = document.getElementById('gScenario').value || 'Non renseigne';
+  var total = 0;
+  var max = 0;
+  var lines = [
+    '=== EVALUATION E2 — PHASE 1 : ACCUEIL & DECOUVERTE ===',
+    'Eleve : ' + eleve,
+    'Jury : ' + jury,
+    'Date : ' + date,
+    'Scenario : ' + scenario,
+    ''
+  ];
+  criteres.forEach(function(section) {
+    lines.push('--- ' + section.section + ' ---');
+    section.items.forEach(function(item) {
+      var note = grilleScores[item.id] !== undefined ? grilleScores[item.id] : '?';
+      var obs = document.getElementById('obs_' + item.id) ? document.getElementById('obs_' + item.id).value : '';
+      lines.push(item.label + ' : ' + note + '/3' + (obs ? ' (' + obs + ')' : ''));
+      max += item.pts;
+      if (grilleScores[item.id] !== undefined) total += grilleScores[item.id];
+    });
+    lines.push('');
+  });
+  lines.push('TOTAL : ' + total + '/' + max + ' (' + Math.round(total / max * 100) + '%)');
+  lines.push('');
+  lines.push('Points forts : ' + (document.getElementById('gPointsForts').value || '---'));
+  lines.push('A ameliorer : ' + (document.getElementById('gPointsAmelio').value || '---'));
+  lines.push('Conseil : ' + (document.getElementById('gConseil').value || '---'));
+  var blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'eval_E2_phase1_' + eleve.split(' ')[0] + '.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ══════════════════════════
+//  TIMER
+// ══════════════════════════
+var timerTotal = 30 * 60;
+var timerRemaining = 30 * 60;
+var timerInterval = null;
+var timerRunning = false;
+var timerPhase = 'prep';
+
+function setTimer(minutes, phase) {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerTotal = minutes * 60;
+  timerRemaining = minutes * 60;
+  timerPhase = phase;
+  updateTimerDisplay();
+  document.getElementById('timerPhase').textContent = phase === 'prep' ? '📝 Preparation (30 min)' : '🎤 Passage oral (20 min)';
+  document.getElementById('timerFill').style.background = phase === 'prep' ? '#d4824a' : '#009de0';
+}
+
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+  } else {
+    timerInterval = setInterval(function() {
+      if (timerRemaining <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timerDisplay').style.color = '#c00020';
+        document.getElementById('timerDisplay').textContent = 'TEMPS !';
+        return;
+      }
+      timerRemaining--;
+      updateTimerDisplay();
+    }, 1000);
+    timerRunning = true;
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerRemaining = timerTotal;
+  updateTimerDisplay();
+  document.getElementById('timerDisplay').style.color = '#d4824a';
+}
+
+function updateTimerDisplay() {
+  var m = Math.floor(timerRemaining / 60);
+  var s = timerRemaining % 60;
+  document.getElementById('timerDisplay').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  var pct = Math.round((timerRemaining / timerTotal) * 100);
+  var fill = document.getElementById('timerFill');
+  fill.style.width = pct + '%';
+  if (pct <= 20) fill.style.background = '#c00020';
+  else if (pct <= 40) fill.style.background = '#c08800';
+  else fill.style.background = timerPhase === 'oral' ? '#009de0' : '#d4824a';
+}
+
+// ══════════════════════════
+//  VIEW SWITCH
+// ══════════════════════════
+function switchView(id) {
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+  document.querySelectorAll('.mode-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('view-' + id).classList.add('active');
+  document.querySelectorAll('.mode-btn').forEach(function(b) {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').indexOf(id) !== -1) b.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════
+//  INIT
+// ══════════════════════════
+document.addEventListener('DOMContentLoaded', function() {
+  renderStudentsGrid();
+  buildGrille();
+  var today = new Date();
+  var dd = String(today.getDate()).padStart(2, '0');
+  var mm = String(today.getMonth() + 1).padStart(2, '0');
+  var yyyy = today.getFullYear();
+  var el = document.getElementById('gDate');
+  if (el) el.value = yyyy + '-' + mm + '-' + dd;
+});
+</script>
+</body>
+</html>
